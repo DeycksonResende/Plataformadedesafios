@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeHospital — Aprenda a Programar</title>
+  <meta name="description" content="Plataforma gamificada de programação com analogias da área da saúde. Para técnicos de enfermagem em transição de carreira." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- TELA DE BOAS-VINDAS -->
+  <div id="screen-welcome" class="screen active">
+    <div class="welcome-bg"></div>
+    <div class="welcome-content">
+      <div class="logo-area">
+        <div class="logo-icon">🏥</div>
+        <h1 class="logo-text">Code<span>Hospital</span></h1>
+        <p class="logo-sub">Aprenda programação com a linguagem que você já conhece</p>
+      </div>
+      <div class="welcome-card">
+        <h2>Bem-vindo, Desenvolvedor!</h2>
+        <p>Esta plataforma foi criada especialmente para você, que já é <strong>expert em cuidar de vidas</strong> e agora vai aprender a dar vida ao código.</p>
+        <p>Cada conceito será explicado com <strong>analogias da área da saúde</strong> — porque você já pensa de forma lógica, só precisa aprender uma nova linguagem para isso!</p>
+        <div class="welcome-features">
+          <div class="feature-item"><span>🎯</span><span>Desafios progressivos</span></div>
+          <div class="feature-item"><span>🏆</span><span>Sistema de XP e conquistas</span></div>
+          <div class="feature-item"><span>💡</span><span>Dicas de aprendizado</span></div>
+          <div class="feature-item"><span>🩺</span><span>Analogias de enfermagem</span></div>
+        </div>
+        <div class="input-group">
+          <label for="player-name">Como você quer ser chamado?</label>
+          <input type="text" id="player-name" placeholder="Ex: Carlos, Maria..." maxlength="20" />
+        </div>
+        <button id="btn-start" class="btn-primary" onclick="startGame()">
+          <span>Iniciar Plantão de Estudos</span>
+          <span class="btn-icon">→</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TELA PRINCIPAL DO JOGO -->
+  <div id="screen-game" class="screen">
+    <!-- HEADER -->
+    <header class="game-header">
+      <div class="header-left">
+        <div class="logo-small">🏥 <span>CodeHospital</span></div>
+      </div>
+      <div class="header-center">
+        <div class="xp-bar-container">
+          <div class="level-badge" id="level-badge">Nível 1</div>
+          <div class="xp-bar-wrap">
+            <div class="xp-bar" id="xp-bar"></div>
+          </div>
+          <div class="xp-text" id="xp-text">0 / 100 XP</div>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="player-info">
+          <div class="player-avatar" id="player-avatar">👨‍⚕️</div>
+          <span class="player-name-display" id="player-name-display">Jogador</span>
+        </div>
+        <div class="streak-badge" id="streak-badge" title="Sequência de acertos">🔥 <span id="streak-count">0</span></div>
+      </div>
+    </header>
+
+    <!-- CORPO DO JOGO -->
+    <div class="game-body">
+
+      <!-- SIDEBAR: mapa de módulos -->
+      <aside class="sidebar">
+        <h3 class="sidebar-title">📋 Mapa de Estudos</h3>
+        <nav class="module-nav" id="module-nav">
+          <!-- gerado por JS -->
+        </nav>
+        <div class="sidebar-footer">
+          <div class="achievement-mini" id="achievement-mini">
+            <h4>🏅 Conquistas</h4>
+            <div id="achievements-list">
+              <!-- gerado por JS -->
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- ÁREA PRINCIPAL -->
+      <main class="main-area">
+
+        <!-- CARD DA LIÇÃO (teoria) -->
+        <div id="lesson-card" class="lesson-card hidden">
+          <div class="lesson-header">
+            <div class="module-badge" id="lesson-module-badge">Módulo 1</div>
+            <h2 class="lesson-title" id="lesson-title">Título da Lição</h2>
+          </div>
+          <div class="lesson-analogy" id="lesson-analogy">
+            <!-- analogia de enfermagem -->
+          </div>
+          <div class="lesson-theory" id="lesson-theory">
+            <!-- teoria principal -->
+          </div>
+          <div class="lesson-example" id="lesson-example">
+            <!-- exemplo de código -->
+          </div>
+          <button class="btn-primary" onclick="startChallenge()" id="btn-go-challenge">
+            <span>Ir para o Desafio!</span><span class="btn-icon">⚡</span>
+          </button>
+        </div>
+
+        <!-- CARD DO DESAFIO -->
+        <div id="challenge-card" class="challenge-card hidden">
+          <div class="challenge-header">
+            <div class="challenge-meta">
+              <span class="challenge-module" id="challenge-module-badge"></span>
+              <span class="challenge-difficulty" id="challenge-difficulty"></span>
+            </div>
+            <h2 class="challenge-title" id="challenge-title">Título do Desafio</h2>
+            <p class="challenge-scenario" id="challenge-scenario">Cenário clínico aqui...</p>
+          </div>
+
+          <div class="challenge-body">
+            <!-- código com lacunas -->
+            <div class="code-editor" id="code-editor"></div>
+
+            <!-- área de dica -->
+            <div class="hint-area" id="hint-area">
+              <button class="btn-hint" id="btn-hint" onclick="showHint()">
+                💡 Mentoria Socrática <span class="hint-cost">(-10 XP)</span>
+              </button>
+              <div class="hint-box hidden" id="hint-box"></div>
+            </div>
+          </div>
+
+          <!-- botões de ação -->
+          <div class="challenge-actions">
+            <button class="btn-secondary" onclick="showLesson()">📖 Rever Teoria</button>
+            <button class="btn-primary" id="btn-check" onclick="checkAnswer()">
+              <span>Verificar Resposta</span><span class="btn-icon">✔</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- PAINEL DE FEEDBACK -->
+        <div id="feedback-panel" class="feedback-panel hidden">
+          <div class="feedback-content" id="feedback-content">
+            <!-- success or error feedback -->
+          </div>
+          <button class="btn-primary" id="btn-next" onclick="nextChallenge()">
+            <span id="btn-next-text">Próximo Desafio</span><span class="btn-icon">→</span>
+          </button>
+        </div>
+
+        <!-- TELA DE CONQUISTA -->
+        <div id="achievement-popup" class="achievement-popup hidden">
+          <div class="achievement-popup-inner">
+            <div class="achievement-icon" id="ach-icon">🏅</div>
+            <h3>Conquista Desbloqueada!</h3>
+            <p class="ach-name" id="ach-name"></p>
+            <p class="ach-desc" id="ach-desc"></p>
+            <button class="btn-primary" onclick="closeAchievement()">Continuar →</button>
+          </div>
+        </div>
+
+        <!-- TELA DE MÓDULO CONCLUÍDO -->
+        <div id="module-complete" class="module-complete hidden">
+          <div class="module-complete-inner">
+            <div class="complete-icon">🎉</div>
+            <h2>Módulo Concluído!</h2>
+            <p id="module-complete-text"></p>
+            <div class="complete-stats" id="complete-stats"></div>
+            <button class="btn-primary" onclick="goNextModule()">Próximo Módulo →</button>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="lessons.js"></script>
+  <script src="lessons-advanced.js"></script>
+  <script src="lessons-expert.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
